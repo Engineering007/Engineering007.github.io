@@ -58,7 +58,7 @@ export default function Home() {
           <span>Portfolio <span style={{ color: "var(--faint)" }}>/</span> Index</span>
           <span className="sim-tag">{PROJECTS.length} projects · some simulated or planned, labelled on each</span>
         </div>
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", position: "relative" }} className="bp-grid">
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", position: "relative", padding: "20px 16px 22px" }} className="bp-grid">
           <div style={{ textAlign: "center", animation: "fadeUp .8s ease both" }}>
             <div style={{ fontSize: 10, letterSpacing: ".4em", color: "var(--cyan)", marginBottom: 6, textTransform: "uppercase", opacity: .8 }}>Hardware Founder · Engineer</div>
             <h1 style={{ margin: "0 0 6px", fontSize: "clamp(34px,5vw,56px)", fontWeight: 700, color: "#e6f3ff", letterSpacing: ".12em", lineHeight: 1, textTransform: "uppercase" }}>Jacob Roohr</h1>

@@ -30,8 +30,8 @@ export default function ProjectPage() {
     <div style={{ height: "100%", overflowY: "auto" }} className="bp-grid">
       <article className="pp">
         <div className="pp-top">
-          <Link className="pp-back" to="/">← All projects</Link>
-          <span style={{ color: "#475569" }}>Jacob Roohr</span>
+          <span style={{ color: "var(--dim)" }}>Jacob Roohr</span>
+          <Link className="pp-x" to="/" aria-label="Close and return to all projects" title="Close">✕</Link>
         </div>
         <div className="pp-eyebrow" style={{ color: d.color }}>{d.eyebrow}</div>
         <h1>{d.title}</h1>
