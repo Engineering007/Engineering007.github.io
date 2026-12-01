@@ -2,7 +2,7 @@ export const AR_GLASSES = {
   slug: "ar-glasses",
   eyebrow: "WPI research project · 2026",
   title: "AR Skill-Teaching Glasses: an origami coach on see-through glasses",
-  color: "#22d3ee",
+  color: "#7fd4ff",
   status: "In Progress",
   lede: "Glasses that see a sheet of paper, draw the next fold on it, and use the camera to confirm each fold. In a live run the camera confirmed 8 of 9 bird steps.",
   story: [

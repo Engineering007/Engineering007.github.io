@@ -27,7 +27,7 @@ export default function ProjectPage() {
   if (!d) return <div className="pp"><Link className="pp-back" to="/">← All projects</Link><h1>Project not found</h1></div>;
 
   return (
-    <div style={{ height: "100%", overflowY: "auto" }}>
+    <div style={{ height: "100%", overflowY: "auto" }} className="bp-grid">
       <article className="pp">
         <div className="pp-top">
           <Link className="pp-back" to="/">← All projects</Link>
@@ -35,19 +35,20 @@ export default function ProjectPage() {
         </div>
         <div className="pp-eyebrow" style={{ color: d.color }}>{d.eyebrow}</div>
         <h1>{d.title}</h1>
-        <div className="meta"><span className="badge" style={{ color: "#facc15", background: "rgba(250,204,21,.12)" }}>{d.status}</span></div>
+        <div className="meta"><span className="tag" style={{ color: "#f5c542", borderColor: "#f5c54288" }}>{d.status}</span></div>
         <p className="lede">{d.lede}</p>
 
         <div className="story" style={{ borderColor: d.color }}>{d.story.map((s, i) => <p key={i}>{s}</p>)}</div>
 
         <div className="gallery">{d.gallery.map((f, i) => <Figure key={i} f={f} onOpen={setBox} />)}</div>
 
-        <h2>Context</h2><p>{d.context}</p>
-        <h2>Problem</h2><p>{d.problem}</p>
-        <h2>What I built</h2><ul>{d.built.map((b, i) => <li key={i}>{b}</li>)}</ul>
-        <h2>How it works</h2><p>{d.how}</p>
+        <h2>Context</h2><div className="sec"><p>{d.context}</p></div>
+        <h2>Problem</h2><div className="sec"><p>{d.problem}</p></div>
+        <h2>What I built</h2><div className="sec"><ul>{d.built.map((b, i) => <li key={i}>{b}</li>)}</ul></div>
+        <h2>How it works</h2><div className="sec"><p>{d.how}</p></div>
 
         <h2>Results</h2>
+        <div className="sec">
         <p>Every result is labelled live, measured, simulated or automated, with how many people or runs it covers.</p>
         <details className="expand" open>
           <summary>Results table ({d.results.length} measures)</summary>
@@ -60,10 +61,11 @@ export default function ProjectPage() {
             </table>
           </div>
         </details>
+        </div>
 
-        <h2>Stack</h2><p>{d.stack}</p>
-        <h2>Skills shown</h2><div>{d.skills.map(s => <span key={s} className="chip" style={{ color: d.color }}>{s}</span>)}</div>
-        <h2>Limits and next steps</h2><ul>{d.limits.map((l, i) => <li key={i}>{l}</li>)}</ul>
+        <h2>Stack</h2><div className="sec"><p>{d.stack}</p></div>
+        <h2>Skills shown</h2><div className="sec">{d.skills.map(s => <span key={s} className="chip">{s}</span>)}</div>
+        <h2>Limits and next steps</h2><div className="sec"><ul>{d.limits.map((l, i) => <li key={i}>{l}</li>)}</ul></div>
       </article>
 
       {box && (
