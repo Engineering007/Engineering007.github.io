@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { AR_GLASSES } from "../data/arGlasses.js";
+import { REACTOR_CORE } from "../data/reactorCore.js";
+import { SUITCASE_LASER } from "../data/suitcaseLaser.js";
+import { MAGCLIP } from "../data/magclip.js";
 
-const PAGES = { [AR_GLASSES.slug]: AR_GLASSES };
+const PAGES = Object.fromEntries([AR_GLASSES, REACTOR_CORE, SUITCASE_LASER, MAGCLIP].map(p => [p.slug, p]));
 
 function Figure({ f, onOpen }) {
   return (
@@ -36,11 +39,12 @@ export default function ProjectPage() {
         <div className="pp-eyebrow" style={{ color: d.color }}>{d.eyebrow}</div>
         <h1>{d.title}</h1>
         <div className="meta"><span className="tag" style={{ color: "#f5c542", borderColor: "#f5c54288" }}>{d.status}</span></div>
+        {d.banner && <div className="banner">{d.banner}</div>}
         <p className="lede">{d.lede}</p>
 
         <div className="story" style={{ borderColor: d.color }}>{d.story.map((s, i) => <p key={i}>{s}</p>)}</div>
 
-        <div className="gallery">{d.gallery.map((f, i) => <Figure key={i} f={f} onOpen={setBox} />)}</div>
+        {d.gallery.length > 0 && <div className="gallery">{d.gallery.map((f, i) => <Figure key={i} f={f} onOpen={setBox} />)}</div>}
 
         <h2>Context</h2><div className="sec"><p>{d.context}</p></div>
         <h2>Problem</h2><div className="sec"><p>{d.problem}</p></div>
@@ -49,7 +53,7 @@ export default function ProjectPage() {
 
         <h2>Results</h2>
         <div className="sec">
-        <p>Every result is labelled live, measured, simulated or automated, with how many people or runs it covers.</p>
+        <p>{d.resultsNote || "Every result is labelled live, measured, simulated or automated, with how many people or runs it covers."}</p>
         <details className="expand" open>
           <summary>Results table ({d.results.length} measures)</summary>
           <div className="table-wrap">

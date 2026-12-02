@@ -1,0 +1,41 @@
+export const REACTOR_CORE = {
+  slug: "reactor-core",
+  eyebrow: "Personal build · WPI Combat Robotics club · 2026",
+  title: "Reactor Core: a 3 lb combat robot that spins its whole body to fight",
+  color: "#f97316",
+  status: "In Progress",
+  banner: "Designed and simulated. Nothing is built or tested on hardware yet; every figure below is calculated, simulated or from software tests.",
+  lede: "A fighting robot whose entire body spins like a top at about 2,300 RPM (revolutions per minute) so that one steel bar hits whatever it touches. So far it is specified, simulated and partly laid out as circuit boards.",
+  story: [
+    "In this sport the whole robot spins like a top, and the weapon is just one bar that comes around and strikes. The hard part is steering: a robot that spins has no fixed front, so it has to know which way it is facing many times a second, even after hits that knock its sensors about.",
+    "This is my design for a 3 lb robot for the National Havoc Robot League (NHRL), done on a student budget. I have written the specification, simulated the sensing and laid out the control board. Nothing has been bought or built yet, and a club design review is required first.",
+  ],
+  gallery: [
+    { src: "images/reactor-core-wiring.png", kind: "diagram", caption: "How everything is wired: two battery packs, two speed controllers and motors, the control board, the radio receiver and the satellite boards. A drawn diagram, not a photo. The speed-controller choice is still open." },
+    { src: "images/reactor-core-placement.png", kind: "render", caption: "Planned component placement on the control board's top face, accelerometers in blue. A layout plot generated from the design files, not a photo of a built board." },
+  ],
+  context: "Personal build for the National Havoc Robot League (NHRL) 3 lb class, for the WPI Combat Robotics club. Started 31 Aug 2026 and ongoing. I am the sole designer. A club design review is required before any parts are bought.",
+  problem: "A robot that spins its whole body is hard to steer, because it has no fixed front. It has to know which way it faces many times a second, survive hits that knock its sensors about, and still drive. Can that be done at 3 lb on a student budget?",
+  built: [
+    "A build specification (Rev B.9) in which every number has an ID and a reason. Its core result: the energy the robot can store is fixed by two traction limits, not by weapon size. The weapon is a 565 g two-tooth hollow-rectangle AR500 steel bar, 6.35 mm plate, 234.5 mm swept diameter.",
+    "A custom control board in KiCad (RP2354B microcontroller, three LSM6DSV320X accelerometers, no more than 3 × 1.25 in), still being routed by hand, plus two small satellite boards: one for the heading LEDs and one for infrared ranging.",
+    "A hardware-independent C firmware core with automated checks, and Python simulations of the heading estimator, aliasing, mass budget and ranging.",
+    "About 26 research notes, including a full read of a 75,758-message builder Discord export and a comparison with the only meltybrain team to win an NHRL event.",
+  ],
+  how: "The two drive wheels speed up and slow down once per turn, which pushes the spinning robot across the floor. The accelerometers sense the outward pull of the spin to work out which way the robot faces. A pair of them mounted at 45 degrees keeps that estimate working even if the robot's centre of spin shifts after a hit. Bright LEDs flash at one heading so the driver can see which way is forward.",
+  resultsNote: "None measured on hardware yet.",
+  results: [
+    ["Energy ceiling the robot can store", "228.3 J (159.8 J if traction is 0.7 not 1.0)", "estimated", "Closed-form result in the spec, from assumed traction, speed headroom, spin-up time and motor; traction not yet measured"],
+    ["Design spin rate and usable energy", "2,273 RPM; 128.9 J", "estimated", "Same model, Rev B.1 design point"],
+    ["Heading drift from uncorrected accelerometer offset", "60.8 °/s; noise floor about 2.8 °/s per turn", "simulated", "Heading-estimator simulation; run count [open question]"],
+    ["Firmware automated checks passing", "44 of 44", "automated", "Core-logic test suite on a laptop, run 30 Nov 2026; no robot involved"],
+  ],
+  stack: "KiCad; C99; Python (numpy); RP2354B microcontroller; LSM6DSV320X accelerometers; ExpressLRS receiver; PropDrive 2836 motors with two 80 A speed controllers; Tattu 4S batteries; AR500 steel, titanium and TPU plastic for the body (all planned, none purchased).",
+  skills: ["Embedded hardware and PCB design", "Control and estimation modelling", "Firmware", "Simulation", "Technical research"],
+  limits: [
+    "Nothing is built. No parts had been bought as of 14 Nov 2026 [open question: any since].",
+    "Traction (the biggest assumption: energy scales with it directly) is unmeasured; a drive-sled test is the first planned measurement.",
+    "Still to do: finish routing the control board, a spin rig for the sensors, a pendulum impact test of the weapon tips, the club design review, then purchase and build.",
+    "The speed-controller choice is open: the first candidate looks too small for a 3 lb bot, and 50 to 80 A class parts are the working replacement.",
+  ],
+};

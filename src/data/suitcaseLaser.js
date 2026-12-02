@@ -1,0 +1,38 @@
+export const SUITCASE_LASER = {
+  slug: "suitcase-laser",
+  eyebrow: "Personal project · 2026",
+  title: "Suitcase Laser / Vinyl Cutter: a portable laser and vinyl cutter in one carry-on case",
+  color: "#eab308",
+  status: "In Progress",
+  banner: "Planned and costed on paper. Nothing is built or measured yet, and the original laser diode does not currently fire.",
+  lede: "A planned machine that folds a laser cutter and a vinyl cutter into one custom hard case you can carry like luggage, with a camera that lets you drag a design onto the material before cutting.",
+  story: [
+    "Laser and vinyl cutters are bulky and usually bolted to a bench. I want both tools to live in one enclosed, grab-and-go case, with a safe workflow where a camera shows you where the cut will land before anything fires.",
+    "So far this is a plan, a parts list and a debugging record from the DIY laser it grew out of. That earlier laser still does not fire, and the next step is to test the laser module on its own.",
+  ],
+  gallery: [],
+  context: "Personal project, started July 2026 and ongoing. I am the sole designer. Advisor: [open question]. Built on parts reused from my earlier DIY laser cutter.",
+  problem: "Laser and vinyl cutters are bulky and fixed to a bench. Can both tools live in one enclosed, grab-and-go case with a safe, camera-guided workflow?",
+  built: [
+    "A project plan covering scope, a ~200 × 150 mm (8 × 6 in) work area, case construction, motion system, fume filtering, electronics and a software build order.",
+    "A bill of materials in a spreadsheet, with editable quantities and prices that total automatically.",
+    "A debugging record for the original laser: Y-axis inversion solved (GRBL setting $3), laser mode settings confirmed ($30=1000 $31=0 $32=1), and laser power control moved to Arduino pin D11.",
+    "Decisions with reasons: simple two-axis Cartesian motion rather than CoreXY, a fully opaque case rather than a viewing window, and milling dropped as a separate future machine.",
+  ],
+  how: "An Arduino Uno with a CNC shield runs GRBL (open-source motion control firmware) and drives the motors, unchanged from today. A Raspberry Pi 4 handles a camera and a touchscreen, and will stream G-code (machine movement commands) to the Uno over USB. The camera is calibrated to the bed so a cut file can be dragged onto a photo of the material. A lid switch cuts laser power when the case opens, and a small HEPA and carbon filter recirculates the air inside the case.",
+  resultsNote: "Nothing built or measured yet; the cost figure is a planning estimate.",
+  results: [
+    ["Cost of new purchases", "$433", "estimated", "Sum of rough ballpark prices in the bill of materials; no parts sourced yet"],
+    ["Laser module firing", "Does not fire (fan spins)", "live", "Tried normal and inverted logic, PWM and direct D11 control; isolated bench test not yet done"],
+  ],
+  stack: "GRBL on Arduino Uno and CNC Shield V3; Raspberry Pi 4 with a 4 in touchscreen; NEMA17 steppers, round rods with linear bearings, GT2 belt; aluminium T-slot frame; LaserTree diode module (450 nm); planned OpenCV camera calibration.",
+  skills: ["System design", "Embedded motion control", "Laser safety design", "Cost planning", "Debugging"],
+  limits: [
+    "The laser diode does not fire; the next step is a bench test of the module on its own, before it is mounted in the case.",
+    "Software is not started; the order is touchscreen jog panel, camera calibration, drag-to-align screen, G-code streaming, then one load-align-cut flow.",
+    "Open decisions: final outside case size, and whether a rated OD 5+ viewing port is worth adding (currently leaning to an opaque case).",
+    "To test: felt wipers on the existing bearings against smoke, with V-wheels as the fallback.",
+    "To source: camera and rigid mount, compact power supply, buck converter, panel power port, hinges, latches and handle.",
+    "No render or photo exists yet [open question: add a CAD render of the case layout].",
+  ],
+};

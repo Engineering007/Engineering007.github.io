@@ -1,0 +1,37 @@
+export const MAGCLIP = {
+  slug: "magclip",
+  eyebrow: "Personal project · concept stage · 2026",
+  title: "MagClip: a magnetic clip that measures how fast a barbell moves",
+  color: "#f472b6",
+  status: "In Progress",
+  banner: "Concept and early design. No device has been built or tested, so there are no measured results yet. Items in the table are targets, not achievements.",
+  lede: "A thumb-sized clip that sticks to a barbell and uses a motion sensor to count reps and measure bar speed, range of motion and sideways drift, then sends them to a phone over Bluetooth.",
+  story: [
+    "Apps can log that you did five sets of five, but not how each rep went. Bar speed is a good real-time sign of fatigue: when the bar slows by about a fifth over a set, you are close to your limit. Wrist devices measure your arm, not the bar, so they miss this.",
+    "MagClip clips straight onto the bar so the sensor moves exactly as the bar does. So far I have written the concept, drawn the first circuit board in KiCad and scaffolded the firmware. Nothing has been built or tried on a real barbell yet.",
+  ],
+  gallery: [],
+  context: "Personal hardware project. Pre-prototype, concept validation stage; design documents and first KiCad files date from April 2026. I am the sole designer. Advisor: [open question].",
+  problem: "Fitness tracking either relies on manual logging, which has no movement data, or on wrist sensors, which measure the limb rather than the bar. Can a clip on the implement itself measure bar speed, range of motion and bar path at a consumer price?",
+  built: [
+    "A project brief covering the problem, hardware architecture, firmware design, data model and a staged roadmap.",
+    "A first KiCad design (v0.1): schematic with 25 components and a 25 × 40 mm two-layer board plan around a Nordic nRF52840 Bluetooth module, a TDK ICM-42688-P motion sensor, a MEMSIC MMC5983MA magnetometer, a USB-C charger and a small vibration motor. Routing status [open question].",
+    "A firmware project scaffold in C for the nRF52840: sensor drivers, orientation filter, rep detection, velocity and range-of-motion calculation, and a Bluetooth service, with unit-test files for rep detection and velocity. Test results [open question].",
+    "Bill of materials versions and a customer-discovery question set for interviewing lifters.",
+  ],
+  how: "At rest before each set, the clip reads gravity to find which way is up, so it can be mounted in any orientation. During the lift, accelerometer and gyroscope readings are combined into an orientation, and vertical acceleration is integrated to get bar velocity and then distance. A rep is detected from the up-and-down pattern, and a drop in mean upward speed across reps flags fatigue.",
+  resultsNote: "None measured. The rows below are design targets from the project brief, not results.",
+  results: [
+    ["Rep detection accuracy", "over 97% vs manual count", "target", "To be measured against hand counts on a real barbell"],
+    ["Velocity measurement error", "under 5% vs a reference device", "target", "To be measured against a commercial reference"],
+    ["Range-of-motion error", "under 3 cm vs video", "target", "To be measured against video reference"],
+    ["Battery life", "7+ days at 5 sessions per week", "target", "To be measured on a built unit"],
+  ],
+  stack: "Nordic nRF52840 (Bluetooth Low Energy); TDK ICM-42688-P six-axis motion sensor; MEMSIC MMC5983MA magnetometer; C firmware (framework-agnostic, planned move to Nordic's Zephyr-based SDK); KiCad 7+; neodymium magnets for attachment.",
+  skills: ["Embedded firmware", "PCB design", "Sensor fusion", "Product definition", "Bluetooth Low Energy"],
+  limits: [
+    "Nothing is built or tested on a barbell; all values are targets.",
+    "Open design questions: telling exercises apart without user input, attaching to non-barbell gear like dumbbells and cables, and keeping fatigue alerts in wellness territory rather than medical claims.",
+    "Next: bench prototype on an evaluation board with a magnet array, validate the orientation start-up routine and rep detection on a barbell, and talk to lifters.",
+  ],
+};

@@ -100,3 +100,6 @@ a { color: inherit; }
 
 .pp-x { width:34px; height:34px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line-hi); background:rgba(127,212,255,.04); color:var(--text); text-decoration:none; font-size:16px; line-height:1; transition:all .15s; }
 .pp-x:hover { border-color:var(--cyan); color:var(--cyan); background:rgba(127,212,255,.12); }
+
+.k-target { font-size:10px; padding:2px 8px; white-space:nowrap; border:1px dotted var(--dim); color:var(--dim); text-transform:uppercase; letter-spacing:.08em; }
+.banner { border:1px dashed var(--amber); color:var(--amber); padding:10px 14px; font-size:12px; line-height:1.7; margin:0 0 20px; background:rgba(245,197,66,.05); }
